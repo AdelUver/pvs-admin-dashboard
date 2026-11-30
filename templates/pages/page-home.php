@@ -15,10 +15,7 @@ $currentRoute = in_array($requestedRoute, $sectionRoutes, true) ? $requestedRout
 <!DOCTYPE html>
 <html lang="de">
 
-<head>
-    <?php include_once SECTIONS_PATH . '/section-head.php'; ?>
-    
-</head>
+<?php include_once SECTIONS_PATH . '/section-head.php'; ?>
 
 <body class="dashboard-ui">
     <?php include SECTIONS_PATH . '/section-sidebar.php'; ?>

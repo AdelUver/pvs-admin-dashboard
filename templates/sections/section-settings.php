@@ -1,13 +1,15 @@
 <style>
-    .settings-section {
-        padding: clamp(1rem, 2.5vw, 2rem);
-    }
+    @scope {
+        .settings-section {
+            padding: clamp(1rem, 2.5vw, 2rem);
+        }
 
-    .section-title {
-        margin: 0;
-        color: #1f2937;
-        font-size: clamp(1.65rem, 3vw, 2rem);
-        line-height: 1.2;
+        .section-title {
+            margin: 0;
+            color: #1f2937;
+            font-size: clamp(1.65rem, 3vw, 2rem);
+            line-height: 1.2;
+        }
     }
 </style>
 

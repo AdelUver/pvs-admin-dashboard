@@ -10,71 +10,73 @@ $events = getAllEvents($pdo);
 ?>
 
 <style>
-    .page-title {
+    @scope {
+        .page-title {
 
-        font-size: 30px;
-        font-weight: 700;
-        color: #1f2937;
+            font-size: 30px;
+            font-weight: 700;
+            color: #1f2937;
 
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        height: auto;
-        width: auto;
-        margin: 0;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            height: auto;
+            width: auto;
+            margin: 0;
 
-    }
+        }
 
-    .event-card {
+        .event-card {
 
-        border: none;
-        border-radius: 15px;
-        margin-top: 20px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+            border: none;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
 
-    }
+        }
 
-    .table thead {
+        .table thead {
 
-        background: #f8fafc;
+            background: #f8fafc;
 
-    }
+        }
 
-    .table th {
+        .table th {
 
-        color: #475569;
-        font-weight: 600;
+            color: #475569;
+            font-weight: 600;
 
-    }
+        }
 
-    .badge {
+        .badge {
 
-        font-size: .85rem;
+            font-size: .85rem;
 
-    }
+        }
 
-    .action-btn {
+        .action-btn {
 
-        width: 36px;
-        height: 36px;
+            width: 36px;
+            height: 36px;
 
-        padding: 0;
+            padding: 0;
 
-    }
+        }
 
 
-    .filter-box {
+        .filter-box {
 
-        background: white;
+            background: white;
 
-        padding: 20px;
+            padding: 20px;
 
-        border-radius: 15px;
+            border-radius: 15px;
 
-        box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
 
-        margin-bottom: 20px;
+            margin-bottom: 20px;
 
+        }
     }
 </style>
 
@@ -150,7 +152,7 @@ $events = getAllEvents($pdo);
 
                 </button>
 
-        </div>
+            </div>
 
         </div>
 
@@ -163,166 +165,168 @@ $events = getAllEvents($pdo);
             <div class="table-responsive" role="region" aria-label="Eventliste" tabindex="0">
                 <table class="table table-hover align-middle">
 
-                <thead>
+                    <thead>
 
-                    <tr>
+                        <tr>
 
-                        <th scope="col">ID</th>
+                            <th scope="col">ID</th>
 
-                        <th scope="col">Titel</th>
+                            <th scope="col">Titel</th>
 
-                        <th scope="col">Datum</th>
+                            <th scope="col">Datum</th>
 
-                        <th scope="col">Uhrzeit</th>
+                            <th scope="col">Uhrzeit</th>
 
-                        <th scope="col">Ort</th>
+                            <th scope="col">Ort</th>
 
-                        <th scope="col">Max. Teilnehmer</th>
+                            <th scope="col">Max. Teilnehmer</th>
 
-                        <th scope="col">Min. Teilnehmer</th>
+                            <th scope="col">Min. Teilnehmer</th>
 
-                        <th scope="col">Status</th>
+                            <th scope="col">Status</th>
 
-                        <th class="text-center" scope="col">
+                            <th class="text-center" scope="col">
 
-                            Aktionen
+                                Aktionen
 
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody id="tableBody">
-
-                    <tr id="eventEmptyState" <?= $events ? 'hidden' : '' ?>>
-                        <td colspan="9">Keine Events gefunden.</td>
-                    </tr>
-
-                    <?php foreach ($events as $event): ?>
-
-                        <tr data-id="<?= (int) $event['event_id'] ?>"
-                            data-status="<?= htmlspecialchars($event['status'], ENT_QUOTES, 'UTF-8') ?>">
-
-                            <td>
-
-                                <?= $event["event_id"] ?>
-
-                            </td>
-
-                            <td>
-
-                                <?= htmlspecialchars($event["title"], ENT_QUOTES, 'UTF-8') ?>
-
-                            </td>
-
-                            <td>
-
-                                <?= htmlspecialchars($event["event_date"], ENT_QUOTES, 'UTF-8') ?>
-
-                            </td>
-
-                            <td>
-
-                                <?= htmlspecialchars($event["event_time"], ENT_QUOTES, 'UTF-8') ?>
-
-                            </td>
-
-                            <td>
-
-                                <?= htmlspecialchars($event["location"], ENT_QUOTES, 'UTF-8') ?>
-
-                            </td>
-
-                            <td>
-
-                                <?= (int) $event["max_participants"] ?>
-
-                            </td>
-
-                            <td>
-
-                                <?= (int) $event["min_participants"] ?>
-
-                            </td>
-
-                            <td>
-
-                                <?php
-
-                                switch ($event["status"]) {
-
-                                    case "full":
-
-                                        echo '<span class="badge bg-success">Ausgebucht</span>';
-                                        break;
-
-                                    case "planned":
-
-                                        echo '<span class="badge bg-primary">Geplant</span>';
-                                        break;
-
-                                    case "completed":
-
-                                        echo '<span class="badge bg-secondary">Abgeschlossen</span>';
-                                        break;
-
-                                    case "cancelled":
-                                        echo '<span class="badge bg-danger">Abgesagt</span>';
-                                        break;
-
-                                    default:
-                                        echo '<span class="badge bg-danger">Unbekannt</span>';
-                                }
-
-                                ?>
-
-                            </td>
-
-                            <td class="text-center">
-
-                                <button type="button" class="btn btn-outline-info btn-sm action-btn showEvent"
-                                    title="Details anzeigen" aria-label="Details anzeigen">
-
-                                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
-
-                                </button>
-
-                                <button type="button" class="btn btn-outline-warning btn-sm action-btn updateEvent"
-                                    title="Event bearbeiten" aria-label="Event bearbeiten">
-
-                                    <i class="fa-solid fa-pen" aria-hidden="true"></i>
-
-                                </button>
-
-                                <button type="button" class="btn btn-outline-success btn-sm action-btn exportParticipants"
-                                    title="Teilnehmer exportieren" aria-label="Teilnehmer exportieren">
-
-                                    <i class="fa-solid fa-download" aria-hidden="true"></i>
-
-                                </button>
-
-                                <button type="button" class="btn btn-outline-danger btn-sm action-btn deleteEvent"
-                                    title="Event löschen" aria-label="Event löschen">
-
-                                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
-
-                                </button>
-
-                                <button type="button" class="btn btn-outline-primary btn-sm action-btn showRegistrations"
-                                    title="Anmeldungen anzeigen" aria-label="Anmeldungen anzeigen">
-
-                                    <i class="fa-solid fa-users" aria-hidden="true"></i>
-
-                                </button>
-
-                            </td>
+                            </th>
 
                         </tr>
 
-                    <?php endforeach; ?>
+                    </thead>
 
-                </tbody>
+                    <tbody id="tableBody">
+
+                        <tr id="eventEmptyState" <?= $events ? 'hidden' : '' ?>>
+                            <td colspan="9">Keine Events gefunden.</td>
+                        </tr>
+
+                        <?php foreach ($events as $event): ?>
+
+                            <tr data-id="<?= (int) $event['event_id'] ?>"
+                                data-status="<?= htmlspecialchars($event['status'], ENT_QUOTES, 'UTF-8') ?>">
+
+                                <td>
+
+                                    <?= $event["event_id"] ?>
+
+                                </td>
+
+                                <td>
+
+                                    <?= htmlspecialchars($event["title"], ENT_QUOTES, 'UTF-8') ?>
+
+                                </td>
+
+                                <td>
+
+                                    <?= htmlspecialchars($event["event_date"], ENT_QUOTES, 'UTF-8') ?>
+
+                                </td>
+
+                                <td>
+
+                                    <?= htmlspecialchars($event["event_time"], ENT_QUOTES, 'UTF-8') ?>
+
+                                </td>
+
+                                <td>
+
+                                    <?= htmlspecialchars($event["location"], ENT_QUOTES, 'UTF-8') ?>
+
+                                </td>
+
+                                <td>
+
+                                    <?= (int) $event["max_participants"] ?>
+
+                                </td>
+
+                                <td>
+
+                                    <?= (int) $event["min_participants"] ?>
+
+                                </td>
+
+                                <td>
+
+                                    <?php
+
+                                    switch ($event["status"]) {
+
+                                        case "full":
+
+                                            echo '<span class="badge bg-success">Ausgebucht</span>';
+                                            break;
+
+                                        case "planned":
+
+                                            echo '<span class="badge bg-primary">Geplant</span>';
+                                            break;
+
+                                        case "completed":
+
+                                            echo '<span class="badge bg-secondary">Abgeschlossen</span>';
+                                            break;
+
+                                        case "cancelled":
+                                            echo '<span class="badge bg-danger">Abgesagt</span>';
+                                            break;
+
+                                        default:
+                                            echo '<span class="badge bg-danger">Unbekannt</span>';
+                                    }
+
+                                    ?>
+
+                                </td>
+
+                                <td class="text-center">
+
+                                    <button type="button" class="btn btn-outline-info btn-sm action-btn showEvent"
+                                        title="Details anzeigen" aria-label="Details anzeigen">
+
+                                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+
+                                    </button>
+
+                                    <button type="button" class="btn btn-outline-warning btn-sm action-btn updateEvent"
+                                        title="Event bearbeiten" aria-label="Event bearbeiten">
+
+                                        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+
+                                    </button>
+
+                                    <button type="button"
+                                        class="btn btn-outline-success btn-sm action-btn exportParticipants"
+                                        title="Teilnehmer exportieren" aria-label="Teilnehmer exportieren">
+
+                                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+
+                                    </button>
+
+                                    <button type="button" class="btn btn-outline-danger btn-sm action-btn deleteEvent"
+                                        title="Event löschen" aria-label="Event löschen">
+
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+
+                                    </button>
+
+                                    <button type="button"
+                                        class="btn btn-outline-primary btn-sm action-btn showRegistrations"
+                                        title="Anmeldungen anzeigen" aria-label="Anmeldungen anzeigen">
+
+                                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    </tbody>
 
                 </table>
             </div>

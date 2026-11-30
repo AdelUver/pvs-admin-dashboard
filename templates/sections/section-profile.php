@@ -28,49 +28,51 @@ if (!is_string($lastLogin) || $lastLogin === '' || strncmp($lastLogin, '0000-00-
 ?>
 
 <style>
-    .profile-card {
+    @scope {
+        .profile-card {
 
-        border: none;
-        border-radius: 16px;
+            border: none;
+            border-radius: 16px;
 
-        box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
 
-        margin-bottom: 25px;
+            margin-bottom: 25px;
 
-    }
+        }
 
-    .profile-title {
+        .profile-title {
 
-        font-size: 30px;
+            font-size: 30px;
 
-        font-weight: 700;
+            font-weight: 700;
 
-        color: #1f2937;
+            color: #1f2937;
 
-        margin-bottom: 30px;
+            margin-bottom: 30px;
 
-    }
+        }
 
-    .card-header {
+        .card-header {
 
-        font-weight: 600;
+            font-weight: 600;
 
-    }
+        }
 
-    .badge-role {
+        .badge-role {
 
-        font-size: .9rem;
+            font-size: .9rem;
 
-        padding: 8px 15px;
+            padding: 8px 15px;
 
-    }
+        }
 
-    .dashboard-ui .table.profile-info-table {
-        min-width: 0;
-    }
+        .dashboard-ui .table.profile-info-table {
+            min-width: 0;
+        }
 
-    .dashboard-ui .profile-card__title {
-        margin: 0;
+        .dashboard-ui .profile-card__title {
+            margin: 0;
+        }
     }
 </style>
 
@@ -228,7 +230,8 @@ if (!is_string($lastLogin) || $lastLogin === '' || strncmp($lastLogin, '0000-00-
 
                         </label>
 
-                        <input type="password" id="current-password" name="current_password" class="form-control" autocomplete="current-password" required>
+                        <input type="password" id="current-password" name="current_password" class="form-control"
+                            autocomplete="current-password" required>
 
                     </div>
 
@@ -240,7 +243,8 @@ if (!is_string($lastLogin) || $lastLogin === '' || strncmp($lastLogin, '0000-00-
 
                         </label>
 
-                        <input type="password" id="new-password" name="new_password" class="form-control" autocomplete="new-password" minlength="3" required>
+                        <input type="password" id="new-password" name="new_password" class="form-control"
+                            autocomplete="new-password" minlength="3" required>
 
                     </div>
 
@@ -252,7 +256,8 @@ if (!is_string($lastLogin) || $lastLogin === '' || strncmp($lastLogin, '0000-00-
 
                         </label>
 
-                        <input type="password" id="repeat-password" name="repeat_password" class="form-control" autocomplete="new-password" minlength="3" required>
+                        <input type="password" id="repeat-password" name="repeat_password" class="form-control"
+                            autocomplete="new-password" minlength="3" required>
 
                     </div>
 
@@ -380,7 +385,7 @@ if (!is_string($lastLogin) || $lastLogin === '' || strncmp($lastLogin, '0000-00-
 
     </section>
 
-    </section>
+</section>
 
 </div>
 

@@ -1,91 +1,93 @@
 <style>
-    .page-title {
+    @scope {
+        .page-title {
 
-        font-size: 30px;
-        font-weight: 700;
-        color: #1f2937;
+            font-size: 30px;
+            font-weight: 700;
+            color: #1f2937;
 
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        height: auto;
-        width: auto;
-        margin: 0;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            height: auto;
+            width: auto;
+            margin: 0;
 
-    }
-
-    .user-card {
-
-        border: none;
-        border-radius: 15px;
-        margin-top: 20px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
-
-    }
-
-    .table thead {
-
-        background: #f8fafc;
-
-    }
-
-    .table th {
-
-        color: #475569;
-        font-weight: 600;
-
-    }
-
-    .badge {
-
-        font-size: .85rem;
-
-    }
-
-    .action-btn {
-
-        width: 36px;
-        height: 36px;
-
-        padding: 0;
-
-    }
-
-
-    .filter-box {
-
-        background: white;
-
-        padding: 20px;
-
-        border-radius: 15px;
-
-        box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
-
-        margin-bottom: 20px;
-
-    }
-
-    .dashboard-ui .user-filter-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: end;
-        gap: 1rem;
-    }
-
-    .dashboard-ui .user-filter-grid .form-label {
-        display: block;
-    }
-
-    @media (min-width: 576px) {
-        .dashboard-ui .user-filter-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-    }
 
-    @media (min-width: 992px) {
+        .user-card {
+
+            border: none;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+
+        }
+
+        .table thead {
+
+            background: #f8fafc;
+
+        }
+
+        .table th {
+
+            color: #475569;
+            font-weight: 600;
+
+        }
+
+        .badge {
+
+            font-size: .85rem;
+
+        }
+
+        .action-btn {
+
+            width: 36px;
+            height: 36px;
+
+            padding: 0;
+
+        }
+
+
+        .filter-box {
+
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+
+            margin-bottom: 20px;
+
+        }
+
         .dashboard-ui .user-filter-grid {
-            grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) minmax(130px, .8fr) minmax(100px, .7fr);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: end;
+            gap: 1rem;
+        }
+
+        .dashboard-ui .user-filter-grid .form-label {
+            display: block;
+        }
+
+        @media (min-width: 576px) {
+            .dashboard-ui .user-filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 992px) {
+            .dashboard-ui .user-filter-grid {
+                grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) minmax(130px, .8fr) minmax(100px, .7fr);
+            }
         }
     }
 </style>
@@ -193,7 +195,7 @@ $formatUserDate = static function ($value): string {
 
                 </button>
 
-        </div>
+            </div>
 
         </div>
 
